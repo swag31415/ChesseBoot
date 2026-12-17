@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'edu.sc.seis.launch4j' version '2.4.6'
+}
+
+launch4j {
+  icon = "${projectDir}/assets/icon.ico"
+}
+
+repositories {
+    jcenter()
+
+    maven { url "https://jitpack.io" }
+}
+
+dependencies {
+    implementation 'com.google.guava:guava:27.0.1-jre'
+
+    compile 'com.github.Niflheim:Stockfish-Java:2.0'
+
+    // https://mvnrepository.com/artifact/com.1stleg/jnativehook
+    compile group: 'com.1stleg', name: 'jnativehook', version: '2.1.0'
+
+}
+
+// Define the main class for the application
+mainClassName = 'ChessBot.App'
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'ChessBot.App'
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}
